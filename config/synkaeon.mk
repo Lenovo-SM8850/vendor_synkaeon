@@ -1,7 +1,11 @@
 # Synkaeon packages
 PRODUCT_PACKAGES += \
+    AxSandbox \
     BatteryStatsViewer \
-    SynkEgg
+    SynkEgg \
+    GameSpace \
+    OmniJaws \
+    OmniStyle
 
 PRODUCT_PACKAGES += \
     Updater
