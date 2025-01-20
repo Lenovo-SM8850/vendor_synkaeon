@@ -2,14 +2,12 @@
 PRODUCT_PACKAGES += \
     SynkEgg
 
-ifeq ($(SYNK_BUILD_TYPE),Official)
 PRODUCT_PACKAGES += \
     Updater
 
 ifeq ($(WITH_GMS),false)
 PRODUCT_PACKAGES += \
     UpdaterVanillaOverlay
-endif
 endif
 
 # BtHelper
