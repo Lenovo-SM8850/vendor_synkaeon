@@ -347,7 +347,8 @@ PRODUCT_PACKAGES += \
     LineageFrameworksOverlay \
     NetworkStackOverlay \
     NfcOverlay \
-    PermissionControllerOverlay
+    PermissionControllerOverlay \
+    SettingsSynk
 
 # Translations
 CUSTOM_LOCALES += \
