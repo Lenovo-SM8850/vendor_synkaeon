@@ -1,5 +1,6 @@
 # Synkaeon packages
 PRODUCT_PACKAGES += \
+    BatteryStatsViewer \
     SynkEgg
 
 PRODUCT_PACKAGES += \
