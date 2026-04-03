@@ -1,6 +1,7 @@
 # Synkaeon packages
 PRODUCT_PACKAGES += \
     AxSandbox \
+    AxThemeStore \
     BatteryStatsViewer \
     SynkEgg \
     GameSpace \
