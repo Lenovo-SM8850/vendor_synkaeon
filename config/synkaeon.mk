@@ -1,5 +1,6 @@
 # Synkaeon packages
 PRODUCT_PACKAGES += \
+    AppDataBackup \
     AxSandbox \
     AxThemeStore \
     BatteryStatsViewer \
