@@ -1,12 +1,12 @@
 # Synkaeon packages
 PRODUCT_PACKAGES += \
     AppDataBackup \
-    AxSandbox \
     BatteryStatsViewer \
     SynkEgg \
     GameSpace \
     OmniJaws \
     OmniStyle \
+    Sandbox \
     ThemeStore
 
 PRODUCT_PACKAGES += \
