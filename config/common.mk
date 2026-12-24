@@ -338,11 +338,10 @@ endif
 
 PRODUCT_DEXPREOPT_SPEED_APPS += \
     Sandbox \
+    Breidablik \
     GameSpace \
-    Launcher3QuickStep \
     Settings \
     CarSystemUI \
-    NexusLauncherRelease \
     SettingsGoogle \
     SystemUIGoogle \
     SystemUI

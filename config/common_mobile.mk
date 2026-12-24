@@ -23,6 +23,7 @@ endif
 # Apps
 PRODUCT_PACKAGES += \
     AvatarPicker \
+    Breidablik \
     LatinIME
 
 ifeq ($(WITH_GMS),false)
