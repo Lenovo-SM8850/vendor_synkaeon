@@ -1,0 +1,6 @@
+flag_value {
+  package: "android.hardware.usb.flags"
+  name: "enable_mtp_parameter_leak_fix"
+  state: ENABLED
+  permission: READ_ONLY
+}

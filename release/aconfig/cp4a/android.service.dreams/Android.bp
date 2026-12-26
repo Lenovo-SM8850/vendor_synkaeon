@@ -1,0 +1,7 @@
+aconfig_values {
+    name: "aconfig-values-lineage-cp4a-android.service.dreams-all",
+    package: "android.service.dreams",
+    srcs: [
+        "*_flag_values.textproto",
+    ],
+}
