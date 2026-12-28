@@ -16,7 +16,7 @@
 #
 
 ifeq ($(TARGET_BOOTANIMATION),)
-    TARGET_BOOTANIMATION := vendor/lineage/bootanimation/prebuilts/bootanimation.zip
+    TARGET_BOOTANIMATION := vendor/lineage/bootanimation/prebuilts/bootanimation_synkaeon.zip
 endif
 
 include $(CLEAR_VARS)

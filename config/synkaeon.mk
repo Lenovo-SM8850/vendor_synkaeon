@@ -2,7 +2,6 @@
 PRODUCT_PACKAGES += \
     AppDataBackup \
     BatteryStatsViewer \
-    SynkEgg \
     GameSpace \
     OmniJaws \
     OmniStyle \
@@ -81,9 +80,9 @@ PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
 
 # Private keys
 ifeq ($(SYNK_BUILD_TYPE),Official)
-include vendor/evolution-priv/keys/keys.mk
+include vendor/synkaeon-priv/keys/keys.mk
 else
--include vendor/evolution-priv/keys/keys.mk
+-include vendor/synkaeon-priv/keys/keys.mk
 endif
 
 # PERF_ANIM_OVERRIDE

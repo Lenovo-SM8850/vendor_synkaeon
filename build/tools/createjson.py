@@ -32,7 +32,7 @@ def generate_json(target_device, product_out, file_name, build_variant, with_gms
     if os.path.exists(existing_ota_json):
         with open(existing_ota_json, 'r') as f:
             ota_data = json.load(f)
-        response_data = ota_data["response"][0]
+        response_data = (ota_data.get("response") or [{}])[0]
         maintainer = response_data.get("maintainer", "")
         currently_maintained = response_data.get("currently_maintained", False)
         oem = response_data.get("oem", "")
@@ -46,7 +46,7 @@ def generate_json(target_device, product_out, file_name, build_variant, with_gms
 
     filename = file_name
     if "Official" in file_name:
-        download = f"https://cdn.evolution-x.org/{target_device}/{android_version}/{file_name}/download"
+        download = ""  # TODO: Synkaeon download server
     else:
         download = f"https://sourceforge.net/projects/your_unoffical_sourceforge_project/files/{target_device}/{android_version}/{file_name}/download"
     version = file_name.split('-')[4]

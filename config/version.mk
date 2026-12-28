@@ -1,8 +1,8 @@
 PRODUCT_VERSION_MAJOR = 17
 PRODUCT_VERSION_MINOR = 0
 
-# Increase SYNK Version with each major release.
-SYNK_VERSION_BASE := 12.6
+# Increase the Synkaeon version with each major release.
+SYNK_VERSION_BASE := 1.0
 SYNK_BUILD_TYPE ?= Unofficial
 
 ifeq ($(SYNK_BUILD_TYPE),Official)
