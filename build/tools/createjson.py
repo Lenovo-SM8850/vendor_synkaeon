@@ -9,80 +9,31 @@ import os
 import hashlib
 import json
 
-def generate_json(target_device, product_out, file_name, build_variant, with_gms):
+def generate_json(target_device, product_out, file_name, build_variant):
     output = os.path.join(product_out, f"{target_device}.json")
 
-    if os.path.exists(output):
-        os.remove(output)
-
-    android_version = file_name.split('-')[1].split('.')[0] + ("_vanilla" if with_gms == "false" else "")
-    existing_ota_json = os.path.join(f"./synkaeon/OTA{'-VANILLA' if with_gms == 'false' else ''}/builds", f"{target_device}.json")
-
-    maintainer = ""
-    currently_maintained = False
-    oem = ""
-    device = ""
-    forum = ""
-    firmware = ""
-    paypal = ""
-    github = ""
-    initial_installation_images = []
-    extra_images = []
-
-    if os.path.exists(existing_ota_json):
-        with open(existing_ota_json, 'r') as f:
-            ota_data = json.load(f)
-        response_data = (ota_data.get("response") or [{}])[0]
-        maintainer = response_data.get("maintainer", "")
-        currently_maintained = response_data.get("currently_maintained", False)
-        oem = response_data.get("oem", "")
-        device = response_data.get("device", "")
-        forum = response_data.get("forum", "")
-        firmware = response_data.get("firmware", "")
-        paypal = response_data.get("paypal", "")
-        github = response_data.get("github", "")
-        initial_installation_images = response_data.get("initial_installation_images", [])
-        extra_images = response_data.get("extra_images", [])
-
-    filename = file_name
-    if "Official" in file_name:
-        download = ""  # TODO: Synkaeon download server
-    else:
-        download = f"https://sourceforge.net/projects/your_unoffical_sourceforge_project/files/{target_device}/{android_version}/{file_name}/download"
-    version = file_name.split('-')[4]
+    package = os.path.join(product_out, file_name)
     buildprop = os.path.join(product_out, "system", "build.prop")
-    timestamp = get_timestamp_from_buildprop(buildprop)
-    md5 = get_checksum(os.path.join(product_out, file_name), 'md5')
-    sha256 = get_checksum(os.path.join(product_out, file_name), 'sha256')
-    size = os.path.getsize(os.path.join(product_out, file_name))
 
+    # Maintainer and device details live in devices/<codename>.json of the OTA repository.
     json_data = {
         "response": [
             {
-                "maintainer": maintainer,
-                "currently_maintained": currently_maintained,
-                "oem": oem,
-                "device": device,
-                "filename": filename,
-                "download": download,
-                "timestamp": timestamp,
-                "md5": md5,
-                "sha256": sha256,
-                "size": size,
-                "version": version,
-                "buildtype": build_variant,
-                "forum": f"{forum}" if forum else "",
-                "firmware": f"{firmware}" if firmware else "",
-                "paypal": f"{paypal}" if paypal else "",
-                "github": github,
-                "initial_installation_images": initial_installation_images,
-                "extra_images": extra_images
+                "filename": file_name,
+                "download": "",
+                "timestamp": get_timestamp_from_buildprop(buildprop),
+                "md5": get_checksum(package, 'md5'),
+                "sha256": get_checksum(package, 'sha256'),
+                "size": os.path.getsize(package),
+                "version": file_name.split('-')[4],
+                "buildtype": build_variant
             }
         ]
     }
 
     with open(output, 'w') as f:
         json.dump(json_data, f, indent=2)
+        f.write('\n')
 
 def get_timestamp_from_buildprop(buildprop_path):
     with open(buildprop_path, 'r') as f:
@@ -117,10 +68,9 @@ def main():
     parser.add_argument("product_out", help="Product output directory")
     parser.add_argument("file_name", help="File name for OTA")
     parser.add_argument("build_variant", help="Build variant")
-    parser.add_argument("with_gms", help="Whether with GMS (true/false)")
 
     args = parser.parse_args()
-    generate_json(args.target_device, args.product_out, args.file_name, args.build_variant, args.with_gms)
+    generate_json(args.target_device, args.product_out, args.file_name, args.build_variant)
 
 if __name__ == "__main__":
     main()
